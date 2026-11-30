@@ -42,3 +42,15 @@ An example of the json payload sent to the Lambda function for testing is below:
   }
 }
 ```
+
+## Icons
+
+The [assets](./assets) directory contains icons which can be used with the `skpr.io/asset/icon` tag.
+
+Icons are generated from [assets/src/generate.js](./assets/src/generate.js). To add or change an icon, update the `ICONS` list and run:
+
+```bash
+cd assets/src
+npm install
+npm run generate
+```
