@@ -87,18 +87,34 @@ const GLYPHS = {
     <path d="M9 15.5a3 3 0 0 0 3 3"/>`,
   lambda: `
     <path d="M5 3h3.5L18 21h3M12.2 10 5 21"/>`,
+  queue: `
+    <rect x="3" y="3" width="18" height="5" rx="1.5"/>
+    <rect x="3" y="10" width="18" height="5" rx="1.5"/>
+    <rect x="3" y="17" width="11" height="4" rx="1.5"/>
+    <path d="M18.5 17.5v4M16.5 19.5l2 2 2-2"/>`,
+  message: `
+    <path d="M21 11V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h7"/>
+    <path d="m2 6.5 9.5 6 9.5-6"/>
+    <circle cx="18" cy="18" r="4.5"/>
+    <path d="M18 16v2l1.3 1"/>`,
 };
 
 const ICONS = [
   { file: 'application_drupal.png', label: 'Drupal', service: 'Application', glyph: 'drop', theme: 'info' },
   { file: 'cloudfront_404.png', label: '404 Errors', service: 'CloudFront', glyph: 'notfound', theme: 'client' },
   { file: 'database_cpu.png', label: 'CPU', service: 'RDS', glyph: 'cpu', theme: 'resource' },
+  { file: 'database_disk_queue_depth.png', label: 'Queue Depth', service: 'RDS', glyph: 'queue', theme: 'resource' },
   { file: 'database_memory.png', label: 'Freeable Memory', service: 'RDS', glyph: 'memory', theme: 'resource' },
+  { file: 'database_read_iops.png', label: 'Read IOPS', service: 'RDS', glyph: 'read', theme: 'resource' },
   { file: 'database_storage.png', label: 'Storage', service: 'RDS', glyph: 'storage', theme: 'resource' },
+  { file: 'database_write_iops.png', label: 'Write IOPS', service: 'RDS', glyph: 'write', theme: 'resource' },
   { file: 'documentdb_cpu.png', label: 'CPU', service: 'DocumentDB', glyph: 'cpu', theme: 'resource' },
   { file: 'documentdb_memory.png', label: 'Freeable Memory', service: 'DocumentDB', glyph: 'memory', theme: 'resource' },
   { file: 'documentdb_read_iops.png', label: 'Read IOPS', service: 'DocumentDB', glyph: 'read', theme: 'resource' },
   { file: 'documentdb_write_iops.png', label: 'Write IOPS', service: 'DocumentDB', glyph: 'write', theme: 'resource' },
+  { file: 'dynamodb_read_capacity.png', label: 'Read Capacity', service: 'DynamoDB', glyph: 'read', theme: 'resource' },
+  { file: 'dynamodb_write_capacity.png', label: 'Write Capacity', service: 'DynamoDB', glyph: 'write', theme: 'resource' },
+  { file: 'ec2_cpu.png', label: 'CPU', service: 'EC2', glyph: 'cpu', theme: 'resource' },
   { file: 'elasticache_cpu.png', label: 'CPU', service: 'ElastiCache', glyph: 'cpu', theme: 'resource' },
   { file: 'elasticsearch_5xx.png', label: '5xx Errors', service: 'Elasticsearch', glyph: 'alert', theme: 'error' },
   { file: 'elasticsearch_cpu.png', label: 'CPU', service: 'Elasticsearch', glyph: 'cpu', theme: 'resource' },
@@ -111,6 +127,7 @@ const ICONS = [
   { file: 'lambda_errors.jpg', label: 'Errors', service: 'Lambda', glyph: 'lambda', theme: 'error' },
   { file: 'load_balancer_4xx.png', label: '4xx Errors', service: 'Load Balancer', glyph: 'warning', theme: 'client' },
   { file: 'load_balancer_5xx.png', label: '5xx Errors', service: 'Load Balancer', glyph: 'alert', theme: 'error' },
+  { file: 'sqs_message_age.png', label: 'Message Age', service: 'SQS', glyph: 'message', theme: 'resource' },
 ];
 
 // Renders text as a centred path with its baseline at y.
