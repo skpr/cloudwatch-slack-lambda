@@ -10,6 +10,66 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
+type validateOpAssociateDatasetKmsKey struct {
+}
+
+func (*validateOpAssociateDatasetKmsKey) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateDatasetKmsKey) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateDatasetKmsKeyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateDatasetKmsKeyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateResourceMetricsConfiguration struct {
+}
+
+func (*validateOpCreateResourceMetricsConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateResourceMetricsConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateResourceMetricsConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateResourceMetricsConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteAlarmMuteRule struct {
+}
+
+func (*validateOpDeleteAlarmMuteRule) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteAlarmMuteRule) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteAlarmMuteRuleInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteAlarmMuteRuleInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteAlarms struct {
 }
 
@@ -90,6 +150,26 @@ func (m *validateOpDeleteInsightRules) HandleInitialize(ctx context.Context, in 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteMetricDataQueryDefinition struct {
+}
+
+func (*validateOpDeleteMetricDataQueryDefinition) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteMetricDataQueryDefinition) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteMetricDataQueryDefinitionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteMetricDataQueryDefinitionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteMetricStream struct {
 }
 
@@ -105,6 +185,46 @@ func (m *validateOpDeleteMetricStream) HandleInitialize(ctx context.Context, in 
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteMetricStreamInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteResourceMetricsConfiguration struct {
+}
+
+func (*validateOpDeleteResourceMetricsConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteResourceMetricsConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteResourceMetricsConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteResourceMetricsConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeAlarmContributors struct {
+}
+
+func (*validateOpDescribeAlarmContributors) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeAlarmContributors) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeAlarmContributorsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeAlarmContributorsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -190,6 +310,26 @@ func (m *validateOpDisableInsightRules) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDisassociateDatasetKmsKey struct {
+}
+
+func (*validateOpDisassociateDatasetKmsKey) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDisassociateDatasetKmsKey) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DisassociateDatasetKmsKeyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDisassociateDatasetKmsKeyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpEnableAlarmActions struct {
 }
 
@@ -230,6 +370,26 @@ func (m *validateOpEnableInsightRules) HandleInitialize(ctx context.Context, in 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetAlarmMuteRule struct {
+}
+
+func (*validateOpGetAlarmMuteRule) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetAlarmMuteRule) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetAlarmMuteRuleInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetAlarmMuteRuleInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetDashboard struct {
 }
 
@@ -245,6 +405,26 @@ func (m *validateOpGetDashboard) HandleInitialize(ctx context.Context, in middle
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetDashboardInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetDataset struct {
+}
+
+func (*validateOpGetDataset) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetDataset) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetDatasetInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetDatasetInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -285,6 +465,26 @@ func (m *validateOpGetMetricData) HandleInitialize(ctx context.Context, in middl
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetMetricDataInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetMetricDataQueryDefinition struct {
+}
+
+func (*validateOpGetMetricDataQueryDefinition) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetMetricDataQueryDefinition) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetMetricDataQueryDefinitionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetMetricDataQueryDefinitionInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -350,6 +550,26 @@ func (m *validateOpGetMetricWidgetImage) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetResourceMetricsConfiguration struct {
+}
+
+func (*validateOpGetResourceMetricsConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetResourceMetricsConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetResourceMetricsConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetResourceMetricsConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListManagedInsightRules struct {
 }
 
@@ -405,6 +625,26 @@ func (m *validateOpListTagsForResource) HandleInitialize(ctx context.Context, in
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListTagsForResourceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpPutAlarmMuteRule struct {
+}
+
+func (*validateOpPutAlarmMuteRule) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutAlarmMuteRule) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutAlarmMuteRuleInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutAlarmMuteRuleInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -490,6 +730,26 @@ func (m *validateOpPutInsightRule) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpPutLogAlarm struct {
+}
+
+func (*validateOpPutLogAlarm) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutLogAlarm) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutLogAlarmInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutLogAlarmInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpPutManagedInsightRules struct {
 }
 
@@ -545,6 +805,26 @@ func (m *validateOpPutMetricData) HandleInitialize(ctx context.Context, in middl
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpPutMetricDataInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpPutMetricDataQueryDefinition struct {
+}
+
+func (*validateOpPutMetricDataQueryDefinition) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutMetricDataQueryDefinition) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutMetricDataQueryDefinitionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutMetricDataQueryDefinitionInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -610,6 +890,26 @@ func (m *validateOpStartMetricStreams) HandleInitialize(ctx context.Context, in 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpStartOTelEnrichment struct {
+}
+
+func (*validateOpStartOTelEnrichment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStartOTelEnrichment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StartOTelEnrichmentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStartOTelEnrichmentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpStopMetricStreams struct {
 }
 
@@ -670,6 +970,58 @@ func (m *validateOpUntagResource) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateOTelEnrichment struct {
+}
+
+func (*validateOpUpdateOTelEnrichment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateOTelEnrichment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateOTelEnrichmentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateOTelEnrichmentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateResourceMetricsConfiguration struct {
+}
+
+func (*validateOpUpdateResourceMetricsConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateResourceMetricsConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateResourceMetricsConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateResourceMetricsConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+func addOpAssociateDatasetKmsKeyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateDatasetKmsKey{}, middleware.After)
+}
+
+func addOpCreateResourceMetricsConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateResourceMetricsConfiguration{}, middleware.After)
+}
+
+func addOpDeleteAlarmMuteRuleValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteAlarmMuteRule{}, middleware.After)
+}
+
 func addOpDeleteAlarmsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteAlarms{}, middleware.After)
 }
@@ -686,8 +1038,20 @@ func addOpDeleteInsightRulesValidationMiddleware(stack *middleware.Stack) error 
 	return stack.Initialize.Add(&validateOpDeleteInsightRules{}, middleware.After)
 }
 
+func addOpDeleteMetricDataQueryDefinitionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteMetricDataQueryDefinition{}, middleware.After)
+}
+
 func addOpDeleteMetricStreamValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteMetricStream{}, middleware.After)
+}
+
+func addOpDeleteResourceMetricsConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteResourceMetricsConfiguration{}, middleware.After)
+}
+
+func addOpDescribeAlarmContributorsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeAlarmContributors{}, middleware.After)
 }
 
 func addOpDescribeAlarmsForMetricValidationMiddleware(stack *middleware.Stack) error {
@@ -706,6 +1070,10 @@ func addOpDisableInsightRulesValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpDisableInsightRules{}, middleware.After)
 }
 
+func addOpDisassociateDatasetKmsKeyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDisassociateDatasetKmsKey{}, middleware.After)
+}
+
 func addOpEnableAlarmActionsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpEnableAlarmActions{}, middleware.After)
 }
@@ -714,8 +1082,16 @@ func addOpEnableInsightRulesValidationMiddleware(stack *middleware.Stack) error 
 	return stack.Initialize.Add(&validateOpEnableInsightRules{}, middleware.After)
 }
 
+func addOpGetAlarmMuteRuleValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetAlarmMuteRule{}, middleware.After)
+}
+
 func addOpGetDashboardValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetDashboard{}, middleware.After)
+}
+
+func addOpGetDatasetValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetDataset{}, middleware.After)
 }
 
 func addOpGetInsightRuleReportValidationMiddleware(stack *middleware.Stack) error {
@@ -724,6 +1100,10 @@ func addOpGetInsightRuleReportValidationMiddleware(stack *middleware.Stack) erro
 
 func addOpGetMetricDataValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetMetricData{}, middleware.After)
+}
+
+func addOpGetMetricDataQueryDefinitionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetMetricDataQueryDefinition{}, middleware.After)
 }
 
 func addOpGetMetricStatisticsValidationMiddleware(stack *middleware.Stack) error {
@@ -738,6 +1118,10 @@ func addOpGetMetricWidgetImageValidationMiddleware(stack *middleware.Stack) erro
 	return stack.Initialize.Add(&validateOpGetMetricWidgetImage{}, middleware.After)
 }
 
+func addOpGetResourceMetricsConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetResourceMetricsConfiguration{}, middleware.After)
+}
+
 func addOpListManagedInsightRulesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListManagedInsightRules{}, middleware.After)
 }
@@ -748,6 +1132,10 @@ func addOpListMetricsValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListTagsForResource{}, middleware.After)
+}
+
+func addOpPutAlarmMuteRuleValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutAlarmMuteRule{}, middleware.After)
 }
 
 func addOpPutAnomalyDetectorValidationMiddleware(stack *middleware.Stack) error {
@@ -766,6 +1154,10 @@ func addOpPutInsightRuleValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutInsightRule{}, middleware.After)
 }
 
+func addOpPutLogAlarmValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutLogAlarm{}, middleware.After)
+}
+
 func addOpPutManagedInsightRulesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutManagedInsightRules{}, middleware.After)
 }
@@ -776,6 +1168,10 @@ func addOpPutMetricAlarmValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpPutMetricDataValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutMetricData{}, middleware.After)
+}
+
+func addOpPutMetricDataQueryDefinitionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutMetricDataQueryDefinition{}, middleware.After)
 }
 
 func addOpPutMetricStreamValidationMiddleware(stack *middleware.Stack) error {
@@ -790,6 +1186,10 @@ func addOpStartMetricStreamsValidationMiddleware(stack *middleware.Stack) error 
 	return stack.Initialize.Add(&validateOpStartMetricStreams{}, middleware.After)
 }
 
+func addOpStartOTelEnrichmentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStartOTelEnrichment{}, middleware.After)
+}
+
 func addOpStopMetricStreamsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStopMetricStreams{}, middleware.After)
 }
@@ -800,6 +1200,61 @@ func addOpTagResourceValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpUntagResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUntagResource{}, middleware.After)
+}
+
+func addOpUpdateOTelEnrichmentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateOTelEnrichment{}, middleware.After)
+}
+
+func addOpUpdateResourceMetricsConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateResourceMetricsConfiguration{}, middleware.After)
+}
+
+func validateActionConfiguration(v *types.ActionConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ActionConfiguration"}
+	if v.AlarmTagsPropagation != nil {
+		if err := validateAlarmTagsPropagation(v.AlarmTagsPropagation); err != nil {
+			invalidParams.AddNested("AlarmTagsPropagation", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAlarmPromQLCriteria(v *types.AlarmPromQLCriteria) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AlarmPromQLCriteria"}
+	if v.Query == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Query"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAlarmTagsPropagation(v *types.AlarmTagsPropagation) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AlarmTagsPropagation"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
 }
 
 func validateAnomalyDetectorConfiguration(v *types.AnomalyDetectorConfiguration) error {
@@ -895,6 +1350,59 @@ func validateDimensions(v []types.Dimension) error {
 		if err := validateDimension(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEntityMetricData(v *types.EntityMetricData) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EntityMetricData"}
+	if v.MetricData != nil {
+		if err := validateMetricData(v.MetricData); err != nil {
+			invalidParams.AddNested("MetricData", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEntityMetricDataList(v []types.EntityMetricData) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EntityMetricDataList"}
+	for i := range v {
+		if err := validateEntityMetricData(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEvaluationCriteria(v types.EvaluationCriteria) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EvaluationCriteria"}
+	switch uv := v.(type) {
+	case *types.EvaluationCriteriaMemberPromQLCriteria:
+		if err := validateAlarmPromQLCriteria(&uv.Value); err != nil {
+			invalidParams.AddNested("[PromQLCriteria]", err.(smithy.InvalidParamsError))
+		}
+
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1155,6 +1663,53 @@ func validateMetricStreamStatisticsMetric(v *types.MetricStreamStatisticsMetric)
 	}
 }
 
+func validateMuteTargets(v *types.MuteTargets) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MuteTargets"}
+	if v.AlarmNames == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AlarmNames"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOTelEnrichmentMetricSelector(v *types.OTelEnrichmentMetricSelector) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "OTelEnrichmentMetricSelector"}
+	if v.Namespace == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Namespace"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOTelEnrichmentMetricSelectorList(v []types.OTelEnrichmentMetricSelector) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "OTelEnrichmentMetricSelectorList"}
+	for i := range v {
+		if err := validateOTelEnrichmentMetricSelector(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateRange(v *types.Range) error {
 	if v == nil {
 		return nil
@@ -1165,6 +1720,126 @@ func validateRange(v *types.Range) error {
 	}
 	if v.EndTime == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("EndTime"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateResourceMetricSelection(v *types.ResourceMetricSelection) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ResourceMetricSelection"}
+	if v.IncludeMetrics == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IncludeMetrics"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateResourceMetricSelectionList(v []types.ResourceMetricSelection) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ResourceMetricSelectionList"}
+	for i := range v {
+		if err := validateResourceMetricSelection(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRule(v *types.Rule) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Rule"}
+	if v.Schedule == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Schedule"))
+	} else if v.Schedule != nil {
+		if err := validateSchedule(v.Schedule); err != nil {
+			invalidParams.AddNested("Schedule", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSchedule(v *types.Schedule) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Schedule"}
+	if v.Expression == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Expression"))
+	}
+	if v.Duration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Duration"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateScheduleConfiguration(v *types.ScheduleConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ScheduleConfiguration"}
+	if v.ScheduleExpression == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ScheduleExpression"))
+	}
+	if v.StartTimeOffset == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StartTimeOffset"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateScheduledQueryConfiguration(v *types.ScheduledQueryConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ScheduledQueryConfiguration"}
+	if v.QueryString == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueryString"))
+	}
+	if v.ScheduledQueryRoleARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ScheduledQueryRoleARN"))
+	}
+	if v.ScheduleConfiguration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ScheduleConfiguration"))
+	} else if v.ScheduleConfiguration != nil {
+		if err := validateScheduleConfiguration(v.ScheduleConfiguration); err != nil {
+			invalidParams.AddNested("ScheduleConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AggregationExpression == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AggregationExpression"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1249,6 +1924,74 @@ func validateTagList(v []types.Tag) error {
 	}
 }
 
+func validateWarmUpConfiguration(v *types.WarmUpConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "WarmUpConfiguration"}
+	if v.WarmUpPeriodDurationInMinutes == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WarmUpPeriodDurationInMinutes"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAssociateDatasetKmsKeyInput(v *AssociateDatasetKmsKeyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateDatasetKmsKeyInput"}
+	if v.DatasetIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DatasetIdentifier"))
+	}
+	if v.KmsKeyArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KmsKeyArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateResourceMetricsConfigurationInput(v *CreateResourceMetricsConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateResourceMetricsConfigurationInput"}
+	if v.ResourceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if v.MetricSelections != nil {
+		if err := validateResourceMetricSelectionList(v.MetricSelections); err != nil {
+			invalidParams.AddNested("MetricSelections", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteAlarmMuteRuleInput(v *DeleteAlarmMuteRuleInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteAlarmMuteRuleInput"}
+	if v.AlarmMuteRuleName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AlarmMuteRuleName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteAlarmsInput(v *DeleteAlarmsInput) error {
 	if v == nil {
 		return nil
@@ -1321,6 +2064,21 @@ func validateOpDeleteInsightRulesInput(v *DeleteInsightRulesInput) error {
 	}
 }
 
+func validateOpDeleteMetricDataQueryDefinitionInput(v *DeleteMetricDataQueryDefinitionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteMetricDataQueryDefinitionInput"}
+	if v.Id == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteMetricStreamInput(v *DeleteMetricStreamInput) error {
 	if v == nil {
 		return nil
@@ -1328,6 +2086,36 @@ func validateOpDeleteMetricStreamInput(v *DeleteMetricStreamInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteMetricStreamInput"}
 	if v.Name == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteResourceMetricsConfigurationInput(v *DeleteResourceMetricsConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteResourceMetricsConfigurationInput"}
+	if v.ResourceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeAlarmContributorsInput(v *DescribeAlarmContributorsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeAlarmContributorsInput"}
+	if v.AlarmName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AlarmName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1406,6 +2194,21 @@ func validateOpDisableInsightRulesInput(v *DisableInsightRulesInput) error {
 	}
 }
 
+func validateOpDisassociateDatasetKmsKeyInput(v *DisassociateDatasetKmsKeyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DisassociateDatasetKmsKeyInput"}
+	if v.DatasetIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DatasetIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpEnableAlarmActionsInput(v *EnableAlarmActionsInput) error {
 	if v == nil {
 		return nil
@@ -1436,6 +2239,21 @@ func validateOpEnableInsightRulesInput(v *EnableInsightRulesInput) error {
 	}
 }
 
+func validateOpGetAlarmMuteRuleInput(v *GetAlarmMuteRuleInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetAlarmMuteRuleInput"}
+	if v.AlarmMuteRuleName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AlarmMuteRuleName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetDashboardInput(v *GetDashboardInput) error {
 	if v == nil {
 		return nil
@@ -1443,6 +2261,21 @@ func validateOpGetDashboardInput(v *GetDashboardInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "GetDashboardInput"}
 	if v.DashboardName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DashboardName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetDatasetInput(v *GetDatasetInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetDatasetInput"}
+	if v.DatasetIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DatasetIdentifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1492,6 +2325,21 @@ func validateOpGetMetricDataInput(v *GetMetricDataInput) error {
 	}
 	if v.EndTime == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("EndTime"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetMetricDataQueryDefinitionInput(v *GetMetricDataQueryDefinitionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetMetricDataQueryDefinitionInput"}
+	if v.Id == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Id"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1562,6 +2410,21 @@ func validateOpGetMetricWidgetImageInput(v *GetMetricWidgetImageInput) error {
 	}
 }
 
+func validateOpGetResourceMetricsConfigurationInput(v *GetResourceMetricsConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetResourceMetricsConfigurationInput"}
+	if v.ResourceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListManagedInsightRulesInput(v *ListManagedInsightRulesInput) error {
 	if v == nil {
 		return nil
@@ -1601,6 +2464,38 @@ func validateOpListTagsForResourceInput(v *ListTagsForResourceInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ListTagsForResourceInput"}
 	if v.ResourceARN == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ResourceARN"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPutAlarmMuteRuleInput(v *PutAlarmMuteRuleInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutAlarmMuteRuleInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Rule == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Rule"))
+	} else if v.Rule != nil {
+		if err := validateRule(v.Rule); err != nil {
+			invalidParams.AddNested("Rule", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.MuteTargets != nil {
+		if err := validateMuteTargets(v.MuteTargets); err != nil {
+			invalidParams.AddNested("MuteTargets", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1657,6 +2552,11 @@ func validateOpPutCompositeAlarmInput(v *PutCompositeAlarmInput) error {
 			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.ActionConfiguration != nil {
+		if err := validateActionConfiguration(v.ActionConfiguration); err != nil {
+			invalidParams.AddNested("ActionConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -1674,6 +2574,11 @@ func validateOpPutDashboardInput(v *PutDashboardInput) error {
 	}
 	if v.DashboardBody == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DashboardBody"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1696,6 +2601,55 @@ func validateOpPutInsightRuleInput(v *PutInsightRuleInput) error {
 	if v.Tags != nil {
 		if err := validateTagList(v.Tags); err != nil {
 			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPutLogAlarmInput(v *PutLogAlarmInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutLogAlarmInput"}
+	if v.AlarmName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AlarmName"))
+	}
+	if v.ScheduledQueryConfiguration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ScheduledQueryConfiguration"))
+	} else if v.ScheduledQueryConfiguration != nil {
+		if err := validateScheduledQueryConfiguration(v.ScheduledQueryConfiguration); err != nil {
+			invalidParams.AddNested("ScheduledQueryConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.QueryResultsToEvaluate == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueryResultsToEvaluate"))
+	}
+	if v.QueryResultsToAlarm == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueryResultsToAlarm"))
+	}
+	if v.Threshold == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Threshold"))
+	}
+	if len(v.ComparisonOperator) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ComparisonOperator"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.WarmUpConfiguration != nil {
+		if err := validateWarmUpConfiguration(v.WarmUpConfiguration); err != nil {
+			invalidParams.AddNested("WarmUpConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ActionConfiguration != nil {
+		if err := validateActionConfiguration(v.ActionConfiguration); err != nil {
+			invalidParams.AddNested("ActionConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -1737,12 +2691,6 @@ func validateOpPutMetricAlarmInput(v *PutMetricAlarmInput) error {
 			invalidParams.AddNested("Dimensions", err.(smithy.InvalidParamsError))
 		}
 	}
-	if v.EvaluationPeriods == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("EvaluationPeriods"))
-	}
-	if len(v.ComparisonOperator) == 0 {
-		invalidParams.Add(smithy.NewErrParamRequired("ComparisonOperator"))
-	}
 	if v.Metrics != nil {
 		if err := validateMetricDataQueries(v.Metrics); err != nil {
 			invalidParams.AddNested("Metrics", err.(smithy.InvalidParamsError))
@@ -1751,6 +2699,21 @@ func validateOpPutMetricAlarmInput(v *PutMetricAlarmInput) error {
 	if v.Tags != nil {
 		if err := validateTagList(v.Tags); err != nil {
 			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.WarmUpConfiguration != nil {
+		if err := validateWarmUpConfiguration(v.WarmUpConfiguration); err != nil {
+			invalidParams.AddNested("WarmUpConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.EvaluationCriteria != nil {
+		if err := validateEvaluationCriteria(v.EvaluationCriteria); err != nil {
+			invalidParams.AddNested("EvaluationCriteria", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ActionConfiguration != nil {
+		if err := validateActionConfiguration(v.ActionConfiguration); err != nil {
+			invalidParams.AddNested("ActionConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -1768,11 +2731,40 @@ func validateOpPutMetricDataInput(v *PutMetricDataInput) error {
 	if v.Namespace == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Namespace"))
 	}
-	if v.MetricData == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("MetricData"))
-	} else if v.MetricData != nil {
+	if v.MetricData != nil {
 		if err := validateMetricData(v.MetricData); err != nil {
 			invalidParams.AddNested("MetricData", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.EntityMetricData != nil {
+		if err := validateEntityMetricDataList(v.EntityMetricData); err != nil {
+			invalidParams.AddNested("EntityMetricData", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPutMetricDataQueryDefinitionInput(v *PutMetricDataQueryDefinitionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutMetricDataQueryDefinitionInput"}
+	if v.Path == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Path"))
+	}
+	if v.Expression == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Expression"))
+	}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -1852,6 +2844,28 @@ func validateOpStartMetricStreamsInput(v *StartMetricStreamsInput) error {
 	}
 }
 
+func validateOpStartOTelEnrichmentInput(v *StartOTelEnrichmentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StartOTelEnrichmentInput"}
+	if v.IncludeFilters != nil {
+		if err := validateOTelEnrichmentMetricSelectorList(v.IncludeFilters); err != nil {
+			invalidParams.AddNested("IncludeFilters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ExcludeFilters != nil {
+		if err := validateOTelEnrichmentMetricSelectorList(v.ExcludeFilters); err != nil {
+			invalidParams.AddNested("ExcludeFilters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpStopMetricStreamsInput(v *StopMetricStreamsInput) error {
 	if v == nil {
 		return nil
@@ -1899,6 +2913,48 @@ func validateOpUntagResourceInput(v *UntagResourceInput) error {
 	}
 	if v.TagKeys == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TagKeys"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateOTelEnrichmentInput(v *UpdateOTelEnrichmentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateOTelEnrichmentInput"}
+	if v.IncludeFilters != nil {
+		if err := validateOTelEnrichmentMetricSelectorList(v.IncludeFilters); err != nil {
+			invalidParams.AddNested("IncludeFilters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ExcludeFilters != nil {
+		if err := validateOTelEnrichmentMetricSelectorList(v.ExcludeFilters); err != nil {
+			invalidParams.AddNested("ExcludeFilters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateResourceMetricsConfigurationInput(v *UpdateResourceMetricsConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateResourceMetricsConfigurationInput"}
+	if v.ResourceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if v.MetricSelections != nil {
+		if err := validateResourceMetricSelectionList(v.MetricSelections); err != nil {
+			invalidParams.AddNested("MetricSelections", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
