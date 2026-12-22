@@ -1,6 +1,6 @@
 // Generates the Slack notification icons in the parent directory.
 //
-// Usage: npm install && npm run generate
+// Usage: pnpm install && pnpm run generate
 //
 // Each icon is a 512x512 tile made up of a glyph and metric label on a
 // coloured background (the colour reflects the kind of alarm) with the
