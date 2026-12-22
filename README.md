@@ -51,6 +51,6 @@ Icons are generated from [assets/src/generate.js](./assets/src/generate.js). To 
 
 ```bash
 cd assets/src
-npm install
-npm run generate
+pnpm install
+pnpm run generate
 ```

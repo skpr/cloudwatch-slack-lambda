@@ -1,6 +1,7 @@
 {
   "name": "cloudwatch-slack-lambda-icons",
   "private": true,
+  "packageManager": "pnpm@12.16.1",
   "description": "Generates the Slack notification icons in ../",
   "scripts": {
     "generate": "node generate.js"
